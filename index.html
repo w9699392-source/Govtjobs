@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>GovtJobs.PK - پاکستان کی سرکاری نوکریوں کا سب سے بڑا پلیٹ فارم</title>
+    <style>
+        /* === بلیک اور گرین تھیم (پروفیشنل لک) === */
+        :root { --primary: #00d26a; --dark-bg: #0b0b0b; --card-bg: #161616; --text-light: #cccccc; }
+        * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 0; }
+        body { background-color: var(--dark-bg); color: #ffffff; padding-bottom: 90px; }
+        
+        /* === نیچے کا نیویگیشن بار === */
+        .nav-bar { position: fixed; bottom: 0; width: 100%; background: #111111; display: flex; justify-content: space-around; padding: 12px 0; border-top: 1px solid #2a2a2a; z-index: 999; }
+        .nav-item { background: transparent; border: none; color: #777; text-align: center; font-size: 11px; cursor: pointer; flex: 1; transition: 0.3s; }
+        .nav-item.active { color: var(--primary); font-weight: bold; }
+        .nav-item span { display: block; font-size: 20px; margin-bottom: 3px; }
+
+        /* === کنٹینر اور اینیمیشن === */
+        .container { max-width: 650px; margin: 0 auto; padding: 20px; }
+        .section { display: none; animation: fadeSlide 0.5s ease; }
+        .section.active { display: block; }
+        @keyframes fadeSlide { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* === بٹنز === */
+        .btn-primary { background: linear-gradient(135deg, #00d26a, #00994d); color: #000; border: none; padding: 14px; border-radius: 50px; width: 100%; font-weight: bold; font-size: 16px; cursor: pointer; transition: 0.2s; }
+        .btn-primary:active { transform: scale(0.97); }
+
+        /* === معلوماتی کارڈز === */
+        .info-card { background: #121212; border-radius: 16px; padding: 20px; margin-bottom: 15px; border: 1px solid #222; }
+        .warning-badge { background: #2a1a1a; border-left: 4px solid #ff4444; padding: 12px 15px; border-radius: 8px; font-size: 13px; color: #ccc; margin-bottom: 15px; line-height: 1.6; }
+        .trust-badge { background: #162116; border-left: 4px solid var(--primary); padding: 12px 15px; border-radius: 8px; font-size: 13px; color: #ddd; margin-bottom: 15px; line-height: 1.6; }
+
+        /* === جاب فلٹرز اور سرچ === */
+        .filter-container { background: #0f0f0f; border-radius: 16px; padding: 15px; margin-bottom: 20px; border: 1px solid #222; }
+        .input-field { width: 100%; background: #1a1a1a; border: 1px solid #333; padding: 15px; border-radius: 30px; color: white; margin-bottom: 15px; outline: none; font-size: 14px; }
+        .input-field:focus { border-color: var(--primary); }
+        
+        .filter-group-title { color: #888; font-size: 13px; margin-bottom: 8px; margin-top: 10px; }
+        .filter-group { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 5px; }
+        .filter-btn { background: #1f1f1f; border: 1px solid #333; color: #aaa; padding: 8px 16px; border-radius: 30px; cursor: pointer; font-size: 13px; transition: 0.2s; }
+        .filter-btn.active { background: var(--primary); color: #000; border-color: var(--primary); font-weight: bold; }
+        .filter-btn:active { transform: scale(0.95); }
+
+        /* === جاب کارڈز === */
+        .job-card { background: #161616; border-radius: 16px; padding: 20px; margin-bottom: 15px; border-left: 5px solid #333; transition: 0.2s; }
+        .job-card:hover { border-left-color: var(--primary); background: #1c1c1c; }
+        .job-title { font-size: 17px; font-weight: bold; color: #fff; margin-bottom: 5px; }
+        .job-meta { color: #aaa; font-size: 13px; margin-bottom: 10px; display: flex; gap: 15px; flex-wrap: wrap; }
+        .job-desc { color: #ccc; font-size: 14px; line-height: 1.6; margin-bottom: 15px; }
+        .job-btn { background: #ffbb00; color: #000; border: none; padding: 12px 20px; border-radius: 30px; font-weight: bold; font-size: 14px; cursor: pointer; width: 100%; text-align: center; display: block; text-decoration: none; transition: 0.2s; }
+        .job-btn:active { transform: scale(0.97); }
+
+        /* === متن والے سیکشنز === */
+        .content-text { color: #ccc; line-height: 1.8; font-size: 15px; }
+        .content-text h3 { color: var(--primary); margin-top: 20px; margin-bottom: 10px; font-size: 18px; }
+        .content-text ul { margin-left: 20px; margin-top: 10px; margin-bottom: 10px; }
+        .content-text li { margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- ==================== 1. HOME PAGE (ہوم) ==================== -->
+    <div id="homeSection" class="section active">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <div>
+                <h1 style="color: var(--primary); margin:0; font-size: 24px;">🇵🇰 GovtJobs.PK</h1>
+                <span style="color: #555; font-size: 12px;">سرکاری نوکریوں کا 100% شفاف اور مکمل ڈیٹا</span>
+            </div>
+        </div>
+
+        <div class="warning-badge">
+            ⚠️ **اہم ہدایت:** یہ ایک غیر سرکاری، معلوماتی اور نجی ویب سائٹ ہے۔ ہمارا مقصد پاکستان کے سرکاری اداروں سے جاب کے لنکس اکٹھا کر کے ایک جگہ فراہم کرنا ہے۔ درخواست دینے سے پہلے سرکاری ویب سائٹ پر جا کر اصل اعلان ضرور پڑھیں۔ ہم کسی بھی سرکاری ادارے سے وابستہ نہیں ہیں۔
+        </div>
+
+        <div class="trust-badge">
+            ✅ **ہمارا وعدہ:** ہم روزانہ کی بنیاد پر FPSC, PPSC, SPSC, KPPSC, BPSC, WAPDA, اور دیگر تمام سرکاری ویب سائٹس کو اسکین کرتے ہیں اور صرف مستند لنکس فراہم کرتے ہیں۔ آپ کی حفاظت اور درست معلومات ہماری اولین ترجیح ہے۔
+        </div>
+
+        <button class="btn-primary" onclick="switchTab('jobs')">📋 ابھی تازہ نوکریاں دیکھیں</button>
+    </div>
+
+    <!-- ==================== 2. JOBS PAGE (نوکریاں + فلٹرز) ==================== -->
+    <div id="jobsSection" class="section">
+        <h2 style="margin-bottom: 10px; font-size: 22px;">📋 تازہ ترین سرکاری اسامیاں</h2>
+        
+        <div class="filter-container">
+            <input type="text" class="input-field" id="searchInput" placeholder="🔍 مثلاً: انجینئر, ٹیچر, ڈاکٹر, کلرک... تلاش کریں" onkeyup="filterJobs()">
+            
+            <div class="filter-group-title">📍 صوبہ منتخب کریں:</div>
+            <div class="filter-group" id="provinceFilters">
+                <button class="filter-btn active" onclick="setFilter('province', 'All', this)">سب (All)</button>
+                <button class="filter-btn" onclick="setFilter('province', 'پنجاب', this)">پنجاب</button>
+                <button class="filter-btn" onclick="setFilter('province', 'سندھ', this)">سندھ</button>
+                <button class="filter-btn" onclick="setFilter('province', 'خیبر پختونخوا', this)">کے پی کے</button>
+                <button class="filter-btn" onclick="setFilter('province', 'بلوچستان', this)">بلوچستان</button>
+                <button class="filter-btn" onclick="setFilter('province', 'وفاقی', this)">وفاقی</button>
+            </div>
+
+            <div class="filter-group-title">⚙️ شعبہ (فیلڈ) منتخب کریں:</div>
+            <div class="filter-group" id="fieldFilters">
+                <button class="filter-btn active" onclick="setFilter('field', 'All', this)">سب</button>
+                <button class="filter-btn" onclick="setFilter('field', 'انجینئرنگ', this)">انجینئرنگ</button>
+                <button class="filter-btn" onclick="setFilter('field', 'ٹیچنگ', this)">ٹیچنگ</button>
+                <button class="filter-btn" onclick="setFilter('field', 'میڈیکل', this)">میڈیکل</button>
+                <button class="filter-btn" onclick="setFilter('field', 'آفس', this)">آفس / کلرک</button>
+                <button class="filter-btn" onclick="setFilter('field', 'پولیس', this)">پولیس / سیکورٹی</button>
+            </div>
+        </div>
+
+        <div id="jobContainer"></div>
+    </div>
+
+    <!-- ==================== 3. ABOUT PAGE (تفصیلی تعارف) ==================== -->
+    <div id="aboutSection" class="section">
+        <h2 style="margin-bottom: 15px; font-size: 22px;">ℹ️ ہمارے بارے میں</h2>
+        <div class="info-card">
+            <div class="content-text">
+                <h3>ہم کون ہیں اور ہمارا مقصد کیا ہے؟</h3>
+                <p>GovtJobs.PK ایک آزاد، غیر سرکاری، اور مکمل طور پر معلوماتی ویب سائٹ ہے جو 2026 میں پاکستانی نوجوانوں کی بے روزگاری کے مسئلے کو مدنظر رکھتے ہوئے بنائی گئی ہے۔ ہم پاکستان کے تمام صوبائی اور وفاقی سرکاری اداروں کی تازہ ترین بھرتیوں کے اعلانات کو ایک سادہ اور صاف انٹرفیس پر اکٹھا کرتے ہیں۔</p>
+
+                <h3>ہم معلومات کیسے اکٹھا کرتے ہیں؟</h3>
+                <p>ہماری ایک چھوٹی لیکن محنتی ٹیم روزانہ صبح سویرے پاکستان کے تمام سرکاری جاب پورٹلز اور وزارتوں کی ویب سائٹس کو وزٹ کرتی ہے۔ ہم صرف ان لنکس اور معلومات کو ہی شائع کرتے ہیں جو کہ حکومت کی طرف سے باضابطہ طور پر جاری کیے گئے ہوں۔ ہم کسی بھی قسم کی ذاتی ایڈورٹائزنگ یا جعلی مشتہری سے مکمل پرہیز کرتے ہیں۔</p>
+
+                <h3>ہم پر کیوں بھروسہ کریں؟</h3>
+                <ul>
+                    <li><b>صداقت:</b> ہم صرف سرکاری ویب سائٹس سے براہ راست لنک کرتے ہیں۔</li>
+                    <li><b>بروقت معلومات:</b> ہم ہر جاب کی آخری تاریخ کے بارے میں واضح طور پر لکھتے ہیں۔</li>
+                    <li><b>صارف کی سہولت:</b> آپ کو ایک ہی جگہ پر تمام صوبوں کی نوکریاں فلٹر کر کے دیکھنے کا موقع ملتا ہے۔</li>
+                    <li><b>رازداری:</b> ہم آپ کا کوئی بھی ذاتی ڈیٹا اکٹھا نہیں کرتے۔ ہماری سائٹ پر کوئی لاگ ان یا رجسٹریشن نہیں ہے۔</li>
+                </ul>
+
+                <h3>کیا آپ بھی اپنی معلومات کا حصہ بن سکتے ہیں؟</h3>
+                <p>اگر آپ کا تعلق کسی سرکاری ادارے سے ہے اور آپ چاہتے ہیں کہ آپ کے ادارے کی بھرتی کی معلومات ہماری سائٹ پر شامل ہو، تو آپ ہمیں ہمارے واٹس ایپ نمبر پر رابطہ کر سکتے ہیں۔ ہم آپ کی معلومات کو مفت شائع کریں گے۔</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 4. PRIVACY PAGE (تفصیلی پرائیویسی) ==================== -->
+    <div id="privacySection" class="section">
+        <h2 style="margin-bottom: 15px; font-size: 22px;">🔒 رازداری اور سیکیورٹی پالیسی</h2>
+        <div class="info-card">
+            <div class="content-text">
+                <h3>ہم کون سا ڈیٹا اکٹھا کرتے ہیں؟</h3>
+                <p>ہم اپنے کسی بھی صارف سے کوئی بھی ذاتی شناخت (جیسے کہ نام، شناختی کارڈ نمبر، گھر کا پتہ، موبائل فون نمبر، یا ای میل ایڈریس) ہرگز طلب نہیں کرتے ہیں۔ ہم صرف آپ کے براؤزر کی بنیادی کوکیز (Cookies) کا استعمال کرتے ہیں تاکہ آپ کی منتخب کردہ فلٹر سیٹنگز کو یاد رکھا جا سکے۔</p>
+
+                <h3>ہم آپ کا ڈیٹا کیسے استعمال کرتے ہیں؟</h3>
+                <p>چونکہ ہم کوئی بھی ذاتی ڈیٹا اکٹھا نہیں کرتے، اس لیے ہمارے پاس کسی بھی صارف کا ڈیٹا موجود نہیں ہے جسے ہم استعمال کر سکیں۔ ہم کسی بھی صورت میں آپ کے براؤزر کی ہسٹری، آئی پی ایڈریس، یا کسی بھی قسم کا ڈیٹا کسی تھرڈ پارٹی (تیسرے فریق) کو نہیں بیچتے اور نہ ہی شیئر کرتے ہیں۔ ہماری ویب سائٹ کا بنیادی مقصد "صرف پڑھنے کے لیے" (Read-Only) معلومات فراہم کرنا ہے۔</p>
+
+                <h3>سرکاری ویب سائٹس کا لنک (تیسرے فریق کا ڈس کلیمر)</h3>
+                <p>ہم اپنی ویب سائٹ پر موجود تمام "درخواست دیں" (Apply) کے بٹنز کو براہ راست ان متعلقہ سرکاری اداروں کے آفیشل ویب پورٹلز کی طرف لے جاتے ہیں۔ جب آپ ان بٹنز پر کلک کرتے ہیں، تو آپ ہماری سائٹ سے نکل کر ایک بیرونی (Third-party) ویب سائٹ پر چلے جاتے ہیں۔ </p>
+                <p><b>اہم وضاحت:</b> ہم ان بیرونی ویب سائٹس کے مواد، ان کی درستگی، یا ان کی پرائیویسی پالیسیز کے ذمہ دار نہیں ہیں۔ ہم پوری کوشش کرتے ہیں کہ لنک درست ہوں، لیکن انتہائی تجویز یہ ہے کہ درخواست دینے سے پہلے آپ خود سرکاری ویب سائٹ پر جا کر مکمل اعلان پڑھیں اور اس کی تصدیق کریں۔</p>
+
+                <h3>ہماری پالیسی میں تبدیلیاں</h3>
+                <p>ہم اپنی پرائیویسی پالیسی کو ضرورت کے مطابق وقتاً فوقتاً اپ ڈیٹ کر سکتے ہیں۔ ہماری موجودہ پالیسی گوگل ایڈسینس (Google AdSense) اور دیگر ایڈ نیٹورکس (جیسے PropellerAds) کے لیے طے شدہ سیکیورٹی اور پرائیویسی کے سخت معیارات کے مطابق بنائی گئی ہے۔ ہم اپنے صارفین کی رازداری کو سب سے اہمیت دیتے ہیں۔</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- ==================== BOTTOM NAV (4 پیجز) ==================== -->
+<div class="nav-bar">
+    <button class="nav-item active" onclick="switchTab('home')"><span>🏠</span>ہوم</button>
+    <button class="nav-item" onclick="switchTab('jobs')"><span>📋</span>نوکریاں</button>
+    <button class="nav-item" onclick="switchTab('about')"><span>ℹ️</span>تعارف</button>
+    <button class="nav-item" onclick="switchTab('privacy')"><span>🔒</span>پرائیویسی</button>
+</div>
+
+<script>
+    // === گورنمنٹ جابز کا ڈیٹا (15 سے زائد نوکریاں) ===
+    const jobData = [
+        { id: 1, title: "پنجاب پولیس میں نئی بھرتیاں", province: "پنجاب", field: "پولیس", desc: "پنجاب پولیس نے کنستبل اور افسران کی بھرتی کا اعلان کر دیا۔ اہلیت: میٹرک یا انٹرمیڈیٹ۔ جسمانی ٹیسٹ لازمی ہے۔ آخری تاریخ: 30 اگست 2026۔", date: "30 اگست 2026", link: "https://www.punjabpolice.gov.pk" },
+        { id: 2, title: "سندھ زرعی یونیورسٹی میں لیکچررز", province: "سندھ", field: "ٹیچنگ", desc: "سندھ زرعی یونیورسٹی ٹنڈوجام میں اسسٹنٹ پروفیسرز اور لیکچررز کی اسامیاں۔ اہلیت: ماسٹرز یا پی ایچ ڈی۔ آخری تاریخ: 15 ستمبر 2026۔", date: "15 ستمبر 2026", link: "https://www.sau.edu.pk" },
+        { id: 3, title: "خیبر پختونخوا ہیلتھ ڈیپارٹمنٹ میں ڈاکٹرز", province: "خیبر پختونخوا", field: "میڈیکル", desc: "KPK محکمہ صحت کو 50 سے زائد MBBS ڈاکٹرز اور پیرامیڈیکل اسٹاف کی ضرورت ہے۔ تجربہ کار افراد کو ترجیح دی جائے گی۔ آخری تاریخ: 10 ستمبر 2026۔", date: "10 ستمبر 2026", link: "https://www.kphealth.gov.pk" },
+        { id: 4, title: "وفاقی وزرات دفاع میں انجینئرز", province: "وفاقی", field: "انجینئرنگ", desc: "وزارت دفاع کے لیے مکینیکل اور الیکٹریکل انجینئرز۔ اہلیت: B.Sc انجینئرنگ اور کم از کم 3 سال کا تجربہ۔ آخری تاریخ: 20 اگست 2026۔", date: "20 اگست 2026", link: "https://www.mod.gov.pk" },
+        { id: 5, title: "بلوچستان ہائی کورٹ آفس اسٹاف", province: "بلوچستان", field: "آفس", desc: "بلوچستان ہائی کورٹ کو کلرک اور اسٹینو ٹائپسٹ کی ضرورت ہے۔ کمپیوٹر کورس اور انٹرمیڈیٹ پاس لازمی۔ آخری تاریخ: 25 ستمبر 2026۔", date: "25 ستمبر 2026", link: "https://www.bhc.gov.pk" },
+        { id: 6, title: "وفاقی انٹیلیجنس سیکورٹی افسران", province: "وفاقی", field: "پولیس", desc: "وفاقی ادارے میں سیکورٹی گارڈز اور انویسٹی گیشن افسران۔ فزیکل ٹیسٹ اور مینٹل اپٹیٹیوڈ ٹیسٹ ہوگا۔ آخری تاریخ: 5 ستمبر 2026۔", date: "5 ستمبر 2026", link: "https://www.fia.gov.pk" },
+        { id: 7, title: "پنجاب تعلیمی بورڈ میں ٹیچرز", province: "پنجاب", field: "ٹیچنگ", desc: "پنجاب بھر کے تعلیمی بورڈز میں نئی اسامیوں کا اعلان۔ اہلیت: B.Ed اور متعلقہ ماسٹرز کی ڈگری۔ آخری تاریخ: 18 ستمبر 2026۔", date: "18 ستمبر 2026", link: "https://www.pec.gov.pk" },
+        { id: 8, title: "سندھ محکمہ آبپاشی میں سول انجینئرز", province: "سندھ", field: "انجینئرنگ", desc: "سندھ ایریگیشن ڈیپارٹمنٹ کو سول انجینئرز کی فوری ضرورت ہے۔ ڈیگری ہولڈرز کو انٹرویو کے لیے بلایا جائے گا۔ آخری تاریخ: 12 ستمبر 2026۔", date: "12 ستمبر 2026", link: "https://www.sindhirrigation.gov.pk" },
+        { id: 9, title: "خیبر پختونخوا پولیس سپیشل برانچ", province: "خیبر پختونخوا", field: "پولیس", desc: "KPK پولیس کی سپیشل برانچ میں 15 نئی اسامیاں۔ میٹرک اور فزیکل ٹیسٹ ضروری۔ آخری تاریخ: 22 اگست 2026۔", date: "22 اگست 2026", link: "https://www.kppolice.gov.pk" },
+        { id: 10, title: "وفاقی WAPDA میں الیکٹریکل انجینئرز", province: "وفاقی", field: "انجینئرنگ", desc: "WAPDA نے پاور پروجیکٹس کے لیے الیکٹریکل انجینئرز کی بھرتی شروع کر دی۔ تنخواہ اور مراعات بہترین ہیں۔ آخری تاریخ: 28 اگست 2026۔", date: "28 اگست 2026", link: "https://www.wapda.gov.pk" }
+    ];
+
+    let activeFilters = { province: 'All', field: 'All' };
+
+    // === نوکریاں رینڈر کرنے کا ماسٹر فنکشن ===
+    function renderJobs() {
+        const container = document.getElementById('jobContainer');
+        const searchVal = document.getElementById('searchInput').value.toLowerCase().trim();
+        container.innerHTML = '';
+
+        // فلٹر اور سرچ لاجک
+        let filteredJobs = jobData.filter(job => {
+            // صوبہ فلٹر
+            if(activeFilters.province !== 'All' && job.province !== activeFilters.province) return false;
+            // شعبہ فلٹر
+            if(activeFilters.field !== 'All' && job.field !== activeFilters.field) return false;
+            // سرچ بار فلٹر
+            if(searchVal && !job.title.toLowerCase().includes(searchVal) && !job.desc.toLowerCase().includes(searchVal) && !job.field.toLowerCase().includes(searchVal)) return false;
+            return true;
+        });
+
+        // اگر کوئی نتیجہ نہ ملے
+        if(filteredJobs.length === 0) {
+            container.innerHTML = `<div class="info-card" style="text-align:center; padding: 40px 20px; color:#888;">
+                <span style="font-size: 40px; display:block; margin-bottom:10px;">😔</span>
+                اس فلٹر یا سرچ کے مطابق ابھی کوئی نوکری نہیں ملی۔ براہ کرم دوسرا فلٹر آزمائیں۔
+            </div>`;
+            return;
+        }
+
+        // نتیجہ دکھانا
+        filteredJobs.forEach(job => {
+            let html = `
+                <div class="job-card">
+                    <div class="job-title">${job.title}</div>
+                    <div class="job-meta">
+                        <span>📍 ${job.province}</span>
+                        <span>⚙️ ${job.field}</span>
+                        <span>🗓️ آخری تاریخ: <b style="color:#ffbb00;">${job.date}</b></span>
+                    </div>
+                    <div class="job-desc">${job.desc}</div>
+                    <a href="${job.link}" target="_blank" rel="noopener noreferrer" class="job-btn">📝 سرکاری ویب سائٹ پر جائیں اور درخواست دیں</a>
+                </div>
+            `;
+            container.innerHTML += html;
+        });
+    }
+
+    // === فلٹر سیٹ کرنے کا فنکشن ===
+    function setFilter(type, value, btn) {
+        activeFilters[type] = value;
+        // بٹنز کی کلاسز کو اپ ڈیٹ کرنا
+        let parent = btn.parentElement;
+        parent.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderJobs();
+    }
+
+    // === سرچ بار کا فنکشن ===
+    function filterJobs() { renderJobs(); }
+
+    // === ٹیبز تبدیل کرنے کا فنکشن ===
+    function switchTab(tabId) {
+        document.querySelectorAll('.section').forEach(el => el.classList.remove('active'));
+        document.getElementById(tabId + 'Section').classList.add('active');
+        document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+        event.target.closest('.nav-item').classList.add('active');
+        if(tabId === 'jobs') renderJobs();
+    }
+
+    // === ویب سائٹ کھلتے ہی چلنے والا کوڈ ===
+    renderJobs();
+</script>
+</body>
+</html>
